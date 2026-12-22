@@ -1,0 +1,31 @@
+@JSP1029.bombieri_lang_zariski_nondense : ∀ {K : Type} [inst : Field K] [NumberField K] {X : AlgebraicGeometry.Scheme}
+  (π : X ⟶ OAI.NumberTheory.Vojta.sp K) [AlgebraicGeometry.Smooth π] [AlgebraicGeometry.GeometricallyIntegral π],
+  OAI.NumberTheory.Vojta.Projective π →
+    0 < topologicalKrullDim ↥X →
+      ∀ {ω_X : X.Modules},
+        OAI.NumberTheory.Vojta.Canonical π ω_X →
+          OAI.NumberTheory.Vojta.Big π ω_X →
+            (∃ Z, IsClosed Z ∧ Z ≠ Set.univ ∧ ∀ (x : OAI.NumberTheory.Vojta.Pt π K), Set.range ⇑↑x ⊆ Z) ∧
+              ¬Dense (⋃ x, Set.range ⇑↑x)
+@JSP1029.bombieri_lang_classical_general_type : ∀ {K : Type} [inst : Field K] [NumberField K]
+  {X : AlgebraicGeometry.Scheme} (π : X ⟶ OAI.NumberTheory.Vojta.sp K) [AlgebraicGeometry.Smooth π]
+  [AlgebraicGeometry.IsProjective π] [AlgebraicGeometry.GeometricallyIntegral π],
+  0 < topologicalKrullDim ↥X →
+    JSP1029.IsClassicalGeneralType π →
+      (∃ Z, IsClosed Z ∧ Z ≠ Set.univ ∧ ∀ (x : OAI.NumberTheory.Vojta.Pt π K), Set.range ⇑↑x ⊆ Z) ∧
+        ¬Dense (⋃ x, Set.range ⇑↑x)
+@JSP1029.strong_uniform_bombieri_lang : ∀ {K : Type} [inst : Field K] [NumberField K] {X : AlgebraicGeometry.Scheme}
+  (π : X ⟶ OAI.NumberTheory.Vojta.sp K) [AlgebraicGeometry.Smooth π] [AlgebraicGeometry.GeometricallyIntegral π],
+  OAI.NumberTheory.Vojta.Projective π →
+    ∀ {ω_X : X.Modules},
+      OAI.NumberTheory.Vojta.Canonical π ω_X →
+        OAI.NumberTheory.Vojta.Big π ω_X →
+          ∃ Z_geom,
+            IsClosed Z_geom ∧
+              Z_geom ≠ Set.univ ∧
+                ∀ {L : Type} [inst_4 : Field L] [inst_5 : Algebra K L],
+                  ⊤.FG → {x | OAI.NumberTheory.Vojta.supp ↑x ∉ Z_geom}.Finite
+'JSP1029.bombieri_lang_zariski_nondense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1029.bombieri_lang_classical_general_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JSP1029.strong_uniform_bombieri_lang' depends on axioms: [propext, Classical.choice, Quot.sound]
+

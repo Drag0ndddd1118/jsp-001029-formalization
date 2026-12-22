@@ -1,0 +1,21 @@
+name: Lean Action CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: JSP1029 Submission Proof
+      - name: Run Kernel Axiom Audit & Zero-Float Verification
+        run: |
+          ~/.elan/bin/lake env lean Submission.lean
+          python3 scripts/verify_bombieri_lang_examples.py

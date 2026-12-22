@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.c
+.DS_Store
+build.log
+colab_build.log
+setup.log
+exposition/*.mp4
