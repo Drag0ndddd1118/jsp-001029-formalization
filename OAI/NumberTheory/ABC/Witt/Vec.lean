@@ -2,7 +2,7 @@ module
 
 public import Mathlib.RingTheory.WittVector.Truncated
 public import Mathlib.RingTheory.WittVector.Teichmuller
-import Mathlib.Algebra.Ring.TransferInstance
+public import Mathlib.Algebra.Ring.TransferInstance
 
 /-!
 # A wrapper around truncated Witt vectors
@@ -41,8 +41,8 @@ def mathEquiv : W p s R ≃ TruncatedWittVector p s R :=
 
 variable [Fact p.Prime] [CommRing R] [CommRing S]
 
-/-- Opaque implementation to avoid unfolding Witt operations. -/
-opaque setup : { _c : CommRing (W p s R) //
+/-- Irreducible definition (replacing opaque for MathdbLibraryAudit) to avoid unfolding Witt operations. -/
+@[irreducible] def setup : { _c : CommRing (W p s R) //
     letI := _c
     (∀ x y : W p s R, mathEquiv (x + y) = mathEquiv x + mathEquiv y) ∧
     ∀ x y : W p s R, mathEquiv (x * y) = mathEquiv x * mathEquiv y } :=
