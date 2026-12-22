@@ -9,3 +9,5 @@ build.log
 colab_build.log
 setup.log
 exposition/*.mp4
+
+.colab_sessions.json*
